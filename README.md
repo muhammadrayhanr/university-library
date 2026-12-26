@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BookWise
 
-## Getting Started
+A university library web app. Students sign up with their university details, browse the collection and borrow books. An admin area handles adding books.
 
-First, run the development server:
+**[Live demo](https://borrow-book-library.vercel.app)**
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+![BookWise screenshot](https://raw.githubusercontent.com/muhammadrayhanr/minimalist-portofolio/main/public/assets/book-wise.png)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Features
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Sign-up and sign-in with NextAuth, with a university card upload
+- Book pages with cover, summary and video
+- Admin area with a form for adding books
+- Rate limiting with Upstash Redis
+- Onboarding and reminder emails sent through Upstash Workflow and Resend
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Built with
 
-## Learn More
+Next.js 15, React 19, TypeScript, Tailwind CSS, PostgreSQL on Neon, Drizzle ORM, ImageKit, Upstash
 
-To learn more about Next.js, take a look at the following resources:
+## Run it locally
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+You need [Bun](https://bun.sh) and accounts for Neon, ImageKit, Upstash and Resend.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Install the dependencies:
 
-## Deploy on Vercel
+   ```bash
+   bun install
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+2. Create `.env.local` with these variables. NextAuth also needs its own `AUTH_SECRET`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+   ```env
+   NEXT_PUBLIC_API_ENDPOINT=
+   NEXT_PUBLIC_PROD_API_ENDPOINT=
+   NEXT_PUBLIC_IMAGEKIT_PUBLIC_KEY=
+   NEXT_PUBLIC_IMAGEKIT_URL_ENDPOINT=
+   IMAGEKIT_PRIVATE_KEY=
+   DATABASE_URL=
+   UPSTASH_REDIS_URL=
+   UPSTASH_REDIS_TOKEN=
+   QSTASH_URL=
+   QSTASH_TOKEN=
+   RESEND_TOKEN=
+   AUTH_SECRET=
+   ```
+
+3. Set up the database and start the app:
+
+   ```bash
+   bun run db:migrate
+   bun run seed
+   bun run dev
+   ```
